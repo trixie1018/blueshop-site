@@ -31,21 +31,3 @@ tabButtons.forEach((btn) => {
     btn.setAttribute('aria-selected', 'true');
   });
 });
-
-// Products page — carousel arrows
-const track = document.getElementById('carouselTrack');
-const prevBtn = document.getElementById('carouselPrev');
-const nextBtn = document.getElementById('carouselNext');
-
-function scrollByCard(direction) {
-  if (!track) return;
-  const card = track.querySelector('.product-card');
-  const gap = parseFloat(getComputedStyle(track).columnGap || '0');
-  const amount = card ? card.getBoundingClientRect().width + gap : track.clientWidth;
-  track.scrollBy({ left: direction * amount, behavior: 'smooth' });
-}
-
-if (prevBtn && nextBtn) {
-  prevBtn.addEventListener('click', () => scrollByCard(-1));
-  nextBtn.addEventListener('click', () => scrollByCard(1));
-}
