@@ -1,21 +1,15 @@
-// Dev-only sizing panel: hero image placement + process image scale/position.
-// Delete this file and its <script> tag in index.html / products.html once
-// you're happy with the framing — nothing else in the site depends on it.
+// Dev-only sizing panel: hero image placement + a single shared process
+// image size control. Delete this file and its <script> tag in index.html /
+// products.html once you're happy with the framing — nothing else in the
+// site depends on it.
 (function () {
   const STORAGE_KEY = "blueshop-image-manager";
 
-  const PROCESS_SLOTS = [
-    ["process-1", "Step 1 — Choose Fabric & Color"],
-    ["process-2", "Step 2 — Send Size & Design"],
-    ["process-3", "Step 3 — Receive & Approve Mock-up"],
-    ["process-4", "Step 4 — Down Payment"],
-    ["process-5", "Step 5 — Get Custom Apparel"],
-  ];
-
   const HERO_TRANSFORM_DEFAULTS = {
     "hero-left-x": -35, "hero-left-y": 0, "hero-left-scale": 1,
-    "hero-right-x": 35, "hero-right-y": 0, "hero-right-scale": 1,
+    "hero-right-x": 35, "hero-right-y": 0, "hero-right-scale": 1.4,
   };
+  const PROCESS_SIZE_DEFAULT = 1;
 
   function loadState() {
     try {
@@ -29,18 +23,6 @@
 
   const state = loadState();
 
-  function applyPhotoAdjust(slot) {
-    const s = state[slot] || {};
-    const scale = s.scale != null ? s.scale : 1;
-    const posX = s.posX != null ? s.posX : 50;
-    const posY = s.posY != null ? s.posY : 50;
-    document.querySelectorAll(`[data-slot="${slot}"]`).forEach((img) => {
-      img.style.setProperty("--img-scale", scale);
-      img.style.setProperty("--img-pos", `${posX}% ${posY}%`);
-    });
-  }
-  PROCESS_SLOTS.forEach(([slot]) => applyPhotoAdjust(slot));
-
   function heroTransforms() {
     return Object.assign({}, HERO_TRANSFORM_DEFAULTS, state.heroTransforms || {});
   }
@@ -52,10 +34,18 @@
   applyHeroTransform("left");
   applyHeroTransform("right");
 
+  function processSize() {
+    return state.processSize != null ? state.processSize : PROCESS_SIZE_DEFAULT;
+  }
+  function applyProcessSize() {
+    document.documentElement.style.setProperty("--process-size-scale", processSize());
+  }
+  applyProcessSize();
+
   // ---- UI ----
   const style = document.createElement("style");
   style.textContent = `
-    #img-mgr { position: fixed; top: 0; right: 0; bottom: 0; width: 320px; max-width: 92vw;
+    #img-mgr { position: fixed; top: 0; right: 0; bottom: 0; width: 300px; max-width: 92vw;
       background: #14122e; color: #f2f1fb; font: 13px/1.4 system-ui, sans-serif; z-index: 9999;
       box-shadow: -4px 0 24px rgba(0,0,0,0.35); transform: translateX(100%); transition: transform 0.25s ease;
       display: flex; flex-direction: column; }
@@ -93,7 +83,7 @@
   panel.innerHTML = `
     <div id="img-mgr-scroll">
       <h2>Image sizing</h2>
-      <p class="im-note">Hero image position/scale, and process image scale/framing. Hit "Copy settings" when you're happy and paste it back into chat.</p>
+      <p class="im-note">Hero image position/scale, and one shared size for all 5 process images. Hit "Copy settings" when you're happy and paste it back into chat.</p>
     </div>
     <div id="img-mgr-footer">
       <button id="im-copy">Copy settings</button>
@@ -156,38 +146,20 @@
       0.5, 2, 0.02, "");
   });
 
-  // ---- Process images ----
+  // ---- Process images: one shared width/height resize for all 5 ----
   const processTitle = document.createElement("div");
   processTitle.className = "im-group-title";
-  processTitle.textContent = "Process images — scale & framing";
+  processTitle.textContent = "Process images — size (all 5 at once)";
   scroll.appendChild(processTitle);
 
-  PROCESS_SLOTS.forEach(([slot, label]) => {
-    const card = document.createElement("div");
-    card.className = "im-card";
-    const labelEl = document.createElement("div");
-    labelEl.className = "im-label";
-    labelEl.textContent = label;
-    card.appendChild(labelEl);
+  const processCard = document.createElement("div");
+  processCard.className = "im-card";
+  scroll.appendChild(processCard);
 
-    const s = state[slot] || {};
-    buildSlider(card, "Scale",
-      () => (state[slot] && state[slot].scale != null) ? state[slot].scale : 1,
-      (v) => { state[slot] = Object.assign({}, state[slot], { scale: v }); applyPhotoAdjust(slot); saveState(state); },
-      1, 2, 0.02, "x");
-
-    buildSlider(card, "Horizontal position",
-      () => (state[slot] && state[slot].posX != null) ? state[slot].posX : 50,
-      (v) => { state[slot] = Object.assign({}, state[slot], { posX: v }); applyPhotoAdjust(slot); saveState(state); },
-      0, 100, 1, "%");
-
-    buildSlider(card, "Vertical position",
-      () => (state[slot] && state[slot].posY != null) ? state[slot].posY : 50,
-      (v) => { state[slot] = Object.assign({}, state[slot], { posY: v }); applyPhotoAdjust(slot); saveState(state); },
-      0, 100, 1, "%");
-
-    scroll.appendChild(card);
-  });
+  buildSlider(processCard, "Size",
+    () => processSize(),
+    (v) => { state.processSize = v; applyProcessSize(); saveState(state); },
+    0.5, 1.6, 0.02, "x");
 
   toggle.addEventListener("click", () => panel.classList.toggle("is-open"));
 
@@ -201,13 +173,10 @@
       `  left: translate(${t["hero-left-x"]}%, ${t["hero-left-y"]}px) scale(${t["hero-left-scale"]})`,
       `  right: translate(${t["hero-right-x"]}%, ${t["hero-right-y"]}px) scale(${t["hero-right-scale"]})`,
       "",
+      "Process images size (all 5)",
+      `  size: ${processSize().toFixed(2)}x`,
+      "",
     ];
-    PROCESS_SLOTS.forEach(([slot, label]) => {
-      const s = state[slot] || {};
-      lines.push(label);
-      lines.push(`  scale: ${(s.scale || 1).toFixed(2)}x, position: ${s.posX != null ? s.posX : 50}% ${s.posY != null ? s.posY : 50}%`);
-      lines.push("");
-    });
     const text = lines.join("\n");
     const toast = panel.querySelector("#im-toast");
     const showToast = (msg) => { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };

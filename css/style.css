@@ -41,7 +41,7 @@
   /* hero decorative images (position:absolute, ignored by the flex/grid layout) —
      edit these transforms to move/scale/crop them against the viewport edge */
   --hero-img-left-transform: translate(-35%, 0px) scale(1);
-  --hero-img-right-transform: translate(35%, 0px) scale(1);
+  --hero-img-right-transform: translate(35%, 0px) scale(1.4);
 
   /* top margin above "Shirts made to your specifications..." in the Custom Styles card */
   --custom-desc-margin-top: 0rem;
@@ -349,9 +349,9 @@ section { padding-block: var(--space-6); }
   gap: var(--space-3);
   text-align: center;
 }
-.process-step { flex: 0 1 100%; }
-@media (min-width: 640px) { .process-step { flex-basis: calc(50% - var(--space-3) / 2); } }
-@media (min-width: 1024px) { .process-step { flex-basis: calc(33.333% - var(--space-3) * 2 / 3); } }
+.process-step { flex: 0 1 calc(100% * var(--process-size-scale, 1)); }
+@media (min-width: 640px) { .process-step { flex-basis: calc((50% - var(--space-3) / 2) * var(--process-size-scale, 1)); } }
+@media (min-width: 1024px) { .process-step { flex-basis: calc((33.333% - var(--space-3) * 2 / 3) * var(--process-size-scale, 1)); } }
 
 .process-step .img-crop { border-radius: 10px; aspect-ratio: 16/10; }
 .process-step h3 {
