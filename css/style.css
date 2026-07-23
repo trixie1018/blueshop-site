@@ -270,11 +270,10 @@ section { padding-block: var(--space-6); }
     left: 0;
     transform: translateY(-50%) var(--hero-img-left-transform);
   }
-  .hero-art.flip {
+  .hero-art.right {
     right: 0;
     transform: translateY(-50%) var(--hero-img-right-transform);
   }
-  .hero-art.flip img { transform: scaleX(-1) scale(var(--img-scale, 1)); }
   .hero .container { position: relative; z-index: 1; }
 }
 

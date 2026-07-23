@@ -11,15 +11,17 @@
   // zoom + position sliders. Everything else (icons, logo, size charts)
   // just gets upload + live preview.
   const PHOTO_SLOTS = [
-    ["menswear", "assets/images/menswear.svg", "Menswear photo (hero image + category card)"],
+    ["hero-left", "assets/images/hero-left.png", "Hero — left image"],
+    ["hero-right", "assets/images/hero-right.png", "Hero — right image"],
+    ["menswear", "assets/images/menswear.svg", "Menswear photo (category card)"],
     ["womenswear", "assets/images/womenswear.svg", "Womenswear photo (category card)"],
-    ["childrenswear", "assets/images/childrenswear.svg", "Childrenswear photo (hero image + category card)"],
+    ["childrenswear", "assets/images/childrenswear.svg", "Childrenswear photo (category card)"],
     ["custom-model", "assets/images/custom-model.svg", "Custom Products — model photo"],
-    ["process-1", "assets/images/process-1.svg", "Our Process — step 1 (Choose Fabric & Color)"],
-    ["process-2", "assets/images/process-2.svg", "Our Process — step 2 (Send Size & Design)"],
-    ["process-3", "assets/images/process-3.svg", "Our Process — step 3 (Receive & Approve Mock-up)"],
-    ["process-4", "assets/images/process-4.svg", "Our Process — step 4 (Down Payment)"],
-    ["process-5", "assets/images/process-5.svg", "Our Process — step 5 (Get Custom Apparel)"],
+    ["process-1", "assets/images/process-1.png", "Our Process — step 1 (Choose Fabric & Color)"],
+    ["process-2", "assets/images/process-2.png", "Our Process — step 2 (Send Size & Design)"],
+    ["process-3", "assets/images/process-3.png", "Our Process — step 3 (Receive & Approve Mock-up)"],
+    ["process-4", "assets/images/process-4.png", "Our Process — step 4 (Down Payment)"],
+    ["process-5", "assets/images/process-5.png", "Our Process — step 5 (Get Custom Apparel)"],
     ["product-1", "assets/images/product-1.svg", "Products page — photo 1"],
     ["product-2", "assets/images/product-2.svg", "Products page — photo 2"],
     ["product-3", "assets/images/product-3.svg", "Products page — photo 3"],
@@ -27,16 +29,23 @@
   ];
 
   const SIMPLE_SLOTS = [
-    ["logo", "assets/icons/logo.svg", "Blue Shop logo mark"],
+    ["logo", "assets/icons/logo.png", "Blue Shop logo mark"],
     ["mens-size-chart", "assets/images/mens-size-chart.svg", "FAQ — men's size chart"],
     ["womens-size-chart", "assets/images/womens-size-chart.svg", "FAQ — women's size chart"],
-    ["badge-shopee", "assets/icons/badge-shopee.svg", "Shopee badge"],
-    ["badge-lazada", "assets/icons/badge-lazada.svg", "Lazada badge"],
-    ["viber", "assets/icons/viber.svg", "Viber icon (footer \"Message us!\")"],
-    ["tiktok", "assets/icons/tiktok.svg", "TikTok icon (social rows)"],
-    ["gmail", "assets/icons/gmail.svg", "Gmail icon (footer \"Email us!\")"],
-    ["googlemaps", "assets/icons/googlemaps.svg", "Google Maps icon (footer location)"],
+    ["badge-shopee", "assets/icons/badge-shopee.png", "Shopee badge"],
+    ["badge-lazada", "assets/icons/badge-lazada.png", "Lazada badge"],
+    ["viber", "assets/icons/viber.png", "Viber icon (footer \"Message us!\")"],
+    ["tiktok", "assets/icons/tiktok.png", "TikTok icon (social rows)"],
+    ["gmail", "assets/icons/gmail.png", "Gmail icon (footer \"Email us!\")"],
+    ["googlemaps", "assets/icons/googlemaps.png", "Google Maps icon (footer location)"],
   ];
+
+  // Hero-art boxes are also positioned/scaled as a whole against the
+  // viewport edge (independent of the zoom/pan inside the crop box above).
+  const HERO_TRANSFORM_DEFAULTS = {
+    "hero-left-x": -35, "hero-left-y": 0, "hero-left-scale": 1,
+    "hero-right-x": 35, "hero-right-y": 0, "hero-right-scale": 1,
+  };
 
   function loadState() {
     try {
@@ -70,6 +79,17 @@
   }
 
   PHOTO_SLOTS.forEach(([slot]) => applyPhotoAdjust(slot));
+
+  function heroTransforms() {
+    return Object.assign({}, HERO_TRANSFORM_DEFAULTS, state.heroTransforms || {});
+  }
+  function applyHeroTransform(side) {
+    const t = heroTransforms();
+    const x = t[`hero-${side}-x`], y = t[`hero-${side}-y`], s = t[`hero-${side}-scale`];
+    document.documentElement.style.setProperty(`--hero-img-${side}-transform`, `translate(${x}%, ${y}px) scale(${s})`);
+  }
+  applyHeroTransform("left");
+  applyHeroTransform("right");
 
   // ---- UI ----
   const style = document.createElement("style");
@@ -226,6 +246,56 @@
     return card;
   }
 
+  function buildHeroSlider(labelText, key, min, max, step, unit) {
+    const row = document.createElement("label");
+    const head = document.createElement("div");
+    head.className = "im-row";
+    const valueSpan = document.createElement("span");
+    const t = heroTransforms();
+    valueSpan.textContent = t[key] + unit;
+    head.innerHTML = `<span>${labelText}</span>`;
+    head.appendChild(valueSpan);
+    const input = document.createElement("input");
+    input.type = "range"; input.min = min; input.max = max; input.step = step;
+    input.value = t[key];
+    input.addEventListener("input", () => {
+      const val = parseFloat(input.value);
+      state.heroTransforms = Object.assign({}, heroTransforms(), { [key]: val });
+      valueSpan.textContent = val + unit;
+      const side = key.includes("left") ? "left" : "right";
+      applyHeroTransform(side);
+      saveState(state);
+    });
+    row.appendChild(head);
+    row.appendChild(input);
+    return row;
+  }
+
+  const heroTitle = document.createElement("div");
+  heroTitle.className = "im-group-title";
+  heroTitle.textContent = "Hero image placement (critical)";
+  scroll.appendChild(heroTitle);
+
+  const heroCard = document.createElement("div");
+  heroCard.className = "im-card im-hero-card";
+  heroCard.innerHTML = `<p class="im-note" style="margin:0 0 8px;">These two images bleed off the viewport edge on purpose — use these to control exactly how far and where. (Zoom/position for what's visible *inside* each image is in the "Hero — left/right image" cards below.)</p>`;
+  const heroLeftLabel = document.createElement("div");
+  heroLeftLabel.className = "im-label";
+  heroLeftLabel.textContent = "Left image box";
+  heroCard.appendChild(heroLeftLabel);
+  heroCard.appendChild(buildHeroSlider("Horizontal offset", "hero-left-x", -100, 50, 1, "%"));
+  heroCard.appendChild(buildHeroSlider("Vertical offset", "hero-left-y", -150, 150, 1, "px"));
+  heroCard.appendChild(buildHeroSlider("Scale", "hero-left-scale", 0.5, 2, 0.02, ""));
+  const heroRightLabel = document.createElement("div");
+  heroRightLabel.className = "im-label";
+  heroRightLabel.style.marginTop = "10px";
+  heroRightLabel.textContent = "Right image box";
+  heroCard.appendChild(heroRightLabel);
+  heroCard.appendChild(buildHeroSlider("Horizontal offset", "hero-right-x", -50, 100, 1, "%"));
+  heroCard.appendChild(buildHeroSlider("Vertical offset", "hero-right-y", -150, 150, 1, "px"));
+  heroCard.appendChild(buildHeroSlider("Scale", "hero-right-scale", 0.5, 2, 0.02, ""));
+  scroll.appendChild(heroCard);
+
   const photoTitle = document.createElement("div");
   photoTitle.className = "im-group-title";
   photoTitle.textContent = "Photos (zoom + position adjustable)";
@@ -241,7 +311,14 @@
   toggle.addEventListener("click", () => panel.classList.toggle("is-open"));
 
   panel.querySelector("#im-copy").addEventListener("click", () => {
-    const lines = ["IMAGE UPLOAD LIST", "=================", ""];
+    const t = heroTransforms();
+    const lines = [
+      "IMAGE UPLOAD LIST", "=================", "",
+      "Hero image placement",
+      `  left: translate(${t["hero-left-x"]}%, ${t["hero-left-y"]}px) scale(${t["hero-left-scale"]})`,
+      `  right: translate(${t["hero-right-x"]}%, ${t["hero-right-y"]}px) scale(${t["hero-right-scale"]})`,
+      "",
+    ];
     const allSlots = PHOTO_SLOTS.concat(SIMPLE_SLOTS);
     allSlots.forEach(([slot, path, label]) => {
       const s = state[slot] || {};
