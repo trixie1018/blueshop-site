@@ -310,10 +310,6 @@ section { padding-block: var(--space-6); }
 .section-dark { background: var(--navy); color: var(--cream); }
 
 .custom-products .section-head { max-width: none; margin-bottom: var(--space-4); }
-.custom-products .section-head p {
-  white-space: nowrap;
-  font-size: clamp(0.85rem, 0.6rem + 1vw, 1.125rem);
-}
 
 .custom-card {
   background: var(--white);
@@ -419,11 +415,18 @@ section { padding-block: var(--space-6); }
   overflow: hidden;
   padding: var(--faq-answer-gap) 1.25rem 1.1rem;
   font-size: 0.95rem;
-  white-space: pre-line;
 }
+.faq-item .faq-answer-wrap > ul {
+  overflow: hidden;
+  padding: var(--faq-answer-gap) 1.25rem 1.1rem 2rem;
+  font-size: 0.95rem;
+  list-style: disc;
+}
+.faq-item .faq-answer-wrap li + li { margin-top: 0.35rem; }
+.faq-item .faq-answer-wrap strong { font-weight: 600; }
 .faq-item img[alt=""] { justify-self: start; }
 .faq-more { margin-top: var(--space-2); }
-.faq-more a { text-decoration: underline; font-weight: 600; }
+.faq-more a { text-decoration: underline; font-weight: 500; }
 
 /* ==========================================================================
    Company blurb
@@ -457,6 +460,7 @@ section { padding-block: var(--space-6); }
   grid-template-columns: 1fr;
 }
 @media (min-width: 900px) { .cta-grid { grid-template-columns: 1fr 1fr; } }
+.cta-grid > div { display: flex; flex-direction: column; }
 .cta-grid h2 {
   font-family: var(--font-heading);
   font-weight: 800;
@@ -473,9 +477,11 @@ section { padding-block: var(--space-6); }
   border-radius: 10px;
   padding: var(--badge-row-padding);
   display: flex;
+  align-items: center;
   gap: var(--space-2);
   justify-content: center;
   flex-wrap: wrap;
+  flex: 1;
 }
 .badge-row img { height: var(--social-badge-height); width: auto; }
 .social-row {
@@ -483,9 +489,11 @@ section { padding-block: var(--space-6); }
   border-radius: 10px;
   padding: var(--social-row-padding);
   display: flex;
+  align-items: center;
   gap: var(--space-4);
   justify-content: center;
   flex-wrap: wrap;
+  flex: 1;
 }
 .social-col { text-align: center; }
 .social-col strong { display: block; color: var(--navy); margin-bottom: 0.5rem; }
@@ -534,6 +542,7 @@ section { padding-block: var(--space-6); }
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
+    max-width: 300px;
   }
 }
 @media (max-width: 767px) {
@@ -622,4 +631,8 @@ section { padding-block: var(--space-6); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.force-one-line {
+  white-space: nowrap;
+  font-size: clamp(0.75rem, 0.5rem + 1vw, 1.125rem);
 }
