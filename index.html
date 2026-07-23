@@ -15,7 +15,7 @@
 <header class="site-header">
   <div class="container">
     <a href="index.html" class="logo">
-      <img src="assets/icons/logo.svg" alt=""> BLUE SHOP
+      <img src="assets/icons/logo.svg" alt="" data-slot="logo"> BLUE SHOP
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
       <img class="icon-menu" src="assets/icons/menu.svg" alt="">
@@ -34,7 +34,7 @@
 
 <section class="hero">
   <div class="hero-art left">
-    <img src="assets/images/menswear.svg" alt="">
+    <img src="assets/images/menswear.svg" alt="" data-slot="menswear">
   </div>
   <div class="container">
     <div>
@@ -47,7 +47,7 @@
     </div>
   </div>
   <div class="hero-art flip">
-    <img src="assets/images/childrenswear.svg" alt="">
+    <img src="assets/images/childrenswear.svg" alt="" data-slot="childrenswear">
   </div>
 </section>
 
@@ -59,17 +59,17 @@
     </div>
     <div class="card-grid cols-3">
       <article class="category-card">
-        <img src="assets/images/menswear.svg" alt="Folded menswear polo shirts">
+        <div class="img-crop"><img src="assets/images/menswear.svg" alt="Folded menswear polo shirts" data-slot="menswear"></div>
         <h3>Menswear</h3>
         <a href="products.html" class="eyebrow-btn btn-small">View More →</a>
       </article>
       <article class="category-card">
-        <img src="assets/images/womenswear.svg" alt="Folded womenswear polo shirts">
+        <div class="img-crop"><img src="assets/images/womenswear.svg" alt="Folded womenswear polo shirts" data-slot="womenswear"></div>
         <h3>Womenswear</h3>
         <a href="products.html" class="eyebrow-btn btn-small">View More →</a>
       </article>
       <article class="category-card">
-        <img src="assets/images/childrenswear.svg" alt="Folded childrenswear polo shirts">
+        <div class="img-crop"><img src="assets/images/childrenswear.svg" alt="Folded childrenswear polo shirts" data-slot="childrenswear"></div>
         <h3>Childrenswear</h3>
         <a href="products.html" class="eyebrow-btn btn-small">View More →</a>
       </article>
@@ -84,7 +84,7 @@
       <p class="force-one-line">Have custom apparel made with your logos and patches for your business.</p>
     </div>
     <div class="custom-card">
-      <img src="assets/images/custom-model.svg" alt="Model wearing a custom polo shirt">
+      <div class="img-crop"><img src="assets/images/custom-model.svg" alt="Model wearing a custom polo shirt" data-slot="custom-model"></div>
       <h3>Custom Styles</h3>
       <p>Shirts made to your specifications including uniforms, event shirts, and more.</p>
     </div>
@@ -102,23 +102,23 @@
     </div>
     <div class="process-grid">
       <article class="process-step">
-        <img src="assets/images/process-1.svg" alt="">
+        <div class="img-crop"><img src="assets/images/process-1.svg" alt="" data-slot="process-1"></div>
         <h3>Choose Your Fabric &amp; Color</h3>
       </article>
       <article class="process-step">
-        <img src="assets/images/process-2.svg" alt="">
+        <div class="img-crop"><img src="assets/images/process-2.svg" alt="" data-slot="process-2"></div>
         <h3>Send Your Shirt Size &amp; Design</h3>
       </article>
       <article class="process-step">
-        <img src="assets/images/process-3.svg" alt="">
+        <div class="img-crop"><img src="assets/images/process-3.svg" alt="" data-slot="process-3"></div>
         <h3>Receive &amp; Approve the Digital Mock-up</h3>
       </article>
       <article class="process-step">
-        <img src="assets/images/process-4.svg" alt="">
+        <div class="img-crop"><img src="assets/images/process-4.svg" alt="" data-slot="process-4"></div>
         <h3>Place Your Down Payment</h3>
       </article>
       <article class="process-step">
-        <img src="assets/images/process-5.svg" alt="">
+        <div class="img-crop"><img src="assets/images/process-5.svg" alt="" data-slot="process-5"></div>
         <h3>Get Your Custom Apparel!</h3>
       </article>
     </div>
@@ -146,11 +146,11 @@
         </details>
         <details class="faq-item">
           <summary>Where can I find the men's size chart? <img src="assets/icons/chevron-down.svg" alt=""></summary>
-          <div class="faq-answer-wrap"><p><img src="assets/images/mens-size-chart.svg" alt="Men's size chart"></p></div>
+          <div class="faq-answer-wrap"><p><img src="assets/images/mens-size-chart.svg" alt="Men's size chart" data-slot="mens-size-chart"></p></div>
         </details>
         <details class="faq-item">
           <summary>Where can I find the women's size chart? <img src="assets/icons/chevron-down.svg" alt=""></summary>
-          <div class="faq-answer-wrap"><p><img src="assets/images/womens-size-chart.svg" alt="Women's size chart"></p></div>
+          <div class="faq-answer-wrap"><p><img src="assets/images/womens-size-chart.svg" alt="Women's size chart" data-slot="womens-size-chart"></p></div>
         </details>
       </div>
       <div>
@@ -226,7 +226,7 @@
         <p>Designed by you, manufactured by Lucky Blue.</p>
       </div>
       <div class="company-mark">
-        <img src="assets/icons/logo.svg" alt="">
+        <img src="assets/icons/logo.svg" alt="" data-slot="logo">
       </div>
   </div>
 </section>
@@ -237,8 +237,8 @@
       <div>
         <h2>CHECK OUR PRODUCTS ON <span class="accent">SHOPEE</span> OR <span class="accent pink">LAZADA</span>!</h2>
         <div class="badge-row">
-          <img src="assets/icons/badge-shopee.svg" alt="Shopee">
-          <img src="assets/icons/badge-lazada.svg" alt="Lazada">
+          <img src="assets/icons/badge-shopee.svg" alt="Shopee" data-slot="badge-shopee">
+          <img src="assets/icons/badge-lazada.svg" alt="Lazada" data-slot="badge-lazada">
         </div>
       </div>
       <div>
@@ -248,14 +248,14 @@
             <strong>BlueShop</strong>
             <div class="social-icons">
               <a href="#"><img src="assets/icons/facebook.svg" alt="Facebook"></a>
-              <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>              <a href="#"><img src="assets/icons/tiktok.svg" alt="TikTok"></a>
+              <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>              <a href="#"><img src="assets/icons/tiktok.svg" alt="TikTok" data-slot="tiktok"></a>
             </div>
           </div>
           <div class="social-col">
             <strong>Custom By Blue</strong>
             <div class="social-icons">
               <a href="#"><img src="assets/icons/facebook.svg" alt="Facebook"></a>
-              <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>              <a href="#"><img src="assets/icons/tiktok.svg" alt="TikTok"></a>
+              <a href="#"><img src="assets/icons/instagram.svg" alt="Instagram"></a>              <a href="#"><img src="assets/icons/tiktok.svg" alt="TikTok" data-slot="tiktok"></a>
             </div>
           </div>
         </div>
@@ -264,15 +264,15 @@
 
     <div class="footer-contact-inner">
       <div class="footer-contact-item">
-        <img src="assets/icons/gmail.svg" alt="">
+        <img src="assets/icons/gmail.svg" alt="" data-slot="gmail">
         <div><strong>Email us!</strong><span>custombyblue@gmail.com</span></div>
       </div>
       <div class="footer-contact-item">
-        <img src="assets/icons/viber.svg" alt="">
+        <img src="assets/icons/viber.svg" alt="" data-slot="viber">
         <div><strong>Message us!</strong><span>+63 0923 719 9664</span></div>
       </div>
       <div class="footer-contact-item">
-        <img src="assets/icons/googlemaps.svg" alt="">
+        <img src="assets/icons/googlemaps.svg" alt="" data-slot="googlemaps">
         <div><strong>Where we're located!</strong><span class="address">#1 Campanilla Street, Corner E. Rodriguez, New Manila, Barangay Mariana, Quezon City</span></div>
       </div>
     </div>
@@ -292,6 +292,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/debug-panel.js"></script>
+<script src="js/image-manager.js"></script>
 </body>
 </html>
