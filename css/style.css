@@ -329,11 +329,11 @@ section { padding-block: var(--space-6); }
 }
 
 /* ==========================================================================
-   Icon banner (6 highlights, 3 cols x 2 rows)
+   Icon banner (5 highlights, 1 row)
    ========================================================================== */
 .icon-banner-row {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-4) var(--space-3);
   padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-lg);
@@ -341,7 +341,7 @@ section { padding-block: var(--space-6); }
   box-shadow: 0 10px 30px rgba(11,8,54,0.06);
 }
 @media (min-width: 640px) {
-  .icon-banner-row { grid-template-columns: repeat(3, 1fr); gap: var(--space-5) var(--space-4); }
+  .icon-banner-row.cols-5 { grid-template-columns: repeat(5, 1fr); gap: var(--space-4) var(--space-3); }
 }
 .icon-banner-item {
   display: flex;
@@ -557,7 +557,12 @@ section { padding-block: var(--space-6); }
   flex-wrap: wrap;
   flex: 1;
 }
-.badge-row img { height: var(--social-badge-height); width: auto; }
+.badge-row img {
+  height: var(--social-badge-height);
+  width: auto;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.badge-row img:hover { transform: translateY(-3px) scale(1.05); opacity: 0.9; }
 .social-row {
   background: var(--white);
   border-radius: 10px;
@@ -570,9 +575,14 @@ section { padding-block: var(--space-6); }
   flex: 1;
 }
 .social-col { text-align: center; }
-.social-col strong { display: block; color: var(--navy); margin-bottom: 0.5rem; }
 .social-icons { display: flex; gap: 0.6rem; justify-content: center; }
-.social-icons img { height: var(--social-badge-height); width: var(--social-badge-height); border-radius: 9px; }
+.social-icons img {
+  height: var(--social-badge-height);
+  width: var(--social-badge-height);
+  border-radius: 9px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.social-icons img:hover { transform: translateY(-3px) scale(1.05); opacity: 0.9; }
 
 .footer-contact-inner {
   margin-top: var(--space-6);
@@ -624,6 +634,41 @@ section { padding-block: var(--space-6); }
   .footer-contact-item { flex-direction: column; height: auto; }
   .footer-contact-item img { height: 48px; width: 48px; }
 }
+
+/* ==========================================================================
+   CTA band 2 — all remaining icons, uniform squares
+   ========================================================================== */
+.cta-band-2 { padding-block: var(--space-5); text-align: center; }
+.cta-band-2-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--divider-gray);
+  margin-bottom: var(--space-3);
+}
+.cta-band-2-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.cta-icon-tile {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 6px 18px rgba(11,8,54,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.cta-icon-tile:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 22px rgba(11,8,54,0.14); }
+.cta-icon-tile img { width: 100%; height: 100%; object-fit: contain; }
 
 .site-footer {
   border-top: 1px solid rgba(11,8,54,0.1);
