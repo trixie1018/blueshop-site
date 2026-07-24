@@ -40,7 +40,7 @@
 
   /* hero decorative images (position:absolute, ignored by the flex/grid layout) —
      edit these transforms to move/scale/crop them against the viewport edge */
-  --hero-img-left-transform: translate(-35%, 0px) scale(1);
+  --hero-img-left-transform: translate(-29%, 31px) scale(1.44);
   --hero-img-right-transform: translate(35%, 0px) scale(1.4);
 
   /* top margin above "Shirts made to your specifications..." in the Custom Styles card */
@@ -52,11 +52,6 @@
 
   /* space between the "Lucky Blue Design Corp" heading and the paragraphs below it */
   --company-heading-gap: 1rem;
-
-  /* shared size for shopee/lazada/facebook/instagram/tiktok images */
-  --social-badge-height: 54px;
-  --badge-row-padding: 1.4rem;
-  --social-row-padding: 1.5rem;
 
   /* FAQ */
   --faq-answer-gap: 0rem; /* space between question and answer */
@@ -528,66 +523,14 @@ section { padding-block: var(--space-6); }
   color: var(--cream);
   text-align: center;
 }
-.cta-grid {
-  display: grid;
-  gap: var(--space-5);
-  grid-template-columns: 1fr;
-}
-@media (min-width: 900px) { .cta-grid { grid-template-columns: 1fr 1fr; } }
-.cta-grid > div { display: flex; flex-direction: column; }
-.cta-grid h2 {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2rem);
-  margin-bottom: var(--space-3);
-}
-.cta-grid h2 br { content: ""; }
-.cta-grid .accent { color: #ff8a5c; }
-.cta-grid .accent.pink { color: #ff5ca8; }
-.cta-grid .accent.blue { color: #5ca8ff; }
-.cta-grid .accent.violet { color: #b45cff; }
-.badge-row {
-  background: var(--white);
-  border-radius: 10px;
-  padding: var(--badge-row-padding);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  justify-content: center;
-  flex-wrap: wrap;
-  flex: 1;
-}
-.badge-row img {
-  height: var(--social-badge-height);
-  width: auto;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.badge-row img:hover { transform: translateY(-3px) scale(1.05); opacity: 0.9; }
-.social-row {
-  background: var(--white);
-  border-radius: 10px;
-  padding: var(--social-row-padding);
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  justify-content: center;
-  flex-wrap: wrap;
-  flex: 1;
-}
-.social-col { text-align: center; }
-.social-icons { display: flex; gap: 0.6rem; justify-content: center; }
-.social-icons img {
-  height: var(--social-badge-height);
-  width: var(--social-badge-height);
-  border-radius: 9px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-.social-icons img:hover { transform: translateY(-3px) scale(1.05); opacity: 0.9; }
-
 .footer-contact-inner {
-  margin-top: var(--space-6);
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.footer-contact-row {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-4);
   text-align: left;
@@ -597,7 +540,10 @@ section { padding-block: var(--space-6); }
   align-items: center;
   gap: 0.75rem;
   height: 100%;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
+a.footer-contact-item:hover { transform: translateY(-2px); opacity: 0.85; }
 .footer-contact-item img {
   height: 100%;
   aspect-ratio: 1/1;
@@ -630,7 +576,7 @@ section { padding-block: var(--space-6); }
   }
 }
 @media (max-width: 767px) {
-  .footer-contact-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .footer-contact-row { flex-direction: column; align-items: center; text-align: center; }
   .footer-contact-item { flex-direction: column; height: auto; }
   .footer-contact-item img { height: 48px; width: 48px; }
 }
