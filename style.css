@@ -78,6 +78,8 @@ html {
   max-width: 100%;
   overflow-x: hidden;
 }
+
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -89,6 +91,7 @@ body {
   width: 100%;
 max-width: 100%;
 touch-action: pan-x pan-y;
+overflow-x: hidden;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
@@ -199,13 +202,24 @@ section { padding-block: var(--space-6); }
 
 .site-nav {
   position: fixed;
-  inset: 76px 0 0 0;
+  top: 76px;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 100vw;
   background: var(--white);
   transform: translateX(100%);
   transition: transform 0.25s ease;
   overflow-y: auto;
+  overflow-x: hidden;
+  visibility: hidden;
 }
-.site-nav.is-open { transform: translateX(0); }
+
+.site-nav.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
 .site-nav ul {
   display: flex;
   flex-direction: column;
