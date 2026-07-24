@@ -329,14 +329,15 @@ section { padding-block: var(--space-6); }
 /* Mobile: horizontal scroll so the embedded labels stay legible.
    Desktop: full viewport width (breaks out of .container). */
 .sample-strip-wrap {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  overflow-x: hidden;
   margin-block: var(--space-4);
 }
+
 .sample-strip-wrap img {
   display: block;
-  width: 1600px;
-  max-width: none;
+  width: 100%;
+  max-width: 100%;
   height: auto;
 }
 @media (min-width: 1024px) {
@@ -667,6 +668,12 @@ section { padding-block: var(--space-6); }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 .force-one-line {
-  white-space: nowrap;
+  white-space: normal;
   font-size: clamp(0.75rem, 0.5rem + 1vw, 1.125rem);
+}
+
+@media (min-width: 640px) {
+  .force-one-line {
+    white-space: nowrap;
+  }
 }
