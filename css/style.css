@@ -117,6 +117,13 @@ section { padding-block: var(--space-6); }
 .section-head.on-dark h2,
 .section-head.on-dark p { color: var(--cream); }
 
+.accent-fb { color: #0080FF; }
+.accent-viber { color: #956BFF; }
+@media (min-width: 900px) {
+  .cta-band .section-head { max-width: none; }
+  .cta-band .section-head h2 { white-space: nowrap; }
+}
+
 .eyebrow-btn {
   display: inline-flex;
   align-items: center;
