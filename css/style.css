@@ -65,6 +65,9 @@
   /* footer contact (email/message/location row) */
   --footer-contact-text-weight: 500;
   --footer-contact-line-height: 1.4;
+
+  /* Our Process image size (all 5 at once) */
+  --process-size-scale: 0.84;
 }
 
 /* ==========================================================================
@@ -289,32 +292,66 @@ section { padding-block: var(--space-6); }
 }
 
 /* ==========================================================================
-   Category cards (Browse T-shirts)
+   Sample Applications strip
+   ========================================================================== */
+.sample-strip-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+}
+.sample-strip-wrap img {
+  display: block;
+  width: 1600px;
+  max-width: none;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   Icon banner (features + trust strip)
+   ========================================================================== */
+.icon-banner-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+}
+.icon-banner-row.light {
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(11,8,54,0.06);
+  margin-bottom: var(--space-2);
+}
+.icon-banner-row.dark { background: var(--navy); color: var(--cream); }
+.icon-banner-item { display: flex; align-items: center; gap: 0.6rem; }
+.icon-banner-item svg { width: 26px; height: 26px; flex-shrink: 0; }
+.icon-banner-item span { font-size: 0.8rem; font-weight: 600; line-height: 1.25; }
+.icon-banner-row.light .icon-banner-item svg { color: var(--indigo); }
+.icon-banner-row.dark .icon-banner-item svg { color: var(--cream); }
+.icon-banner-divider { width: 1px; align-self: stretch; background: currentColor; opacity: 0.15; display: none; }
+@media (min-width: 900px) { .icon-banner-divider { display: block; } }
+
+/* ==========================================================================
+   Browse shirt cards
    ========================================================================== */
 .card-grid {
   display: grid;
   gap: var(--space-3);
   grid-template-columns: 1fr;
 }
-@media (min-width: 640px) { .card-grid.cols-3 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .card-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .card-grid.cols-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } }
 
 .category-card {
-  display: flex;
-  flex-direction: column;
   background: var(--white);
   border-radius: var(--radius-md);
   padding: var(--space-2);
   box-shadow: 0 10px 30px rgba(11,8,54,0.08);
 }
 .category-card .img-crop { border-radius: 6px; aspect-ratio: 3/2; }
-.category-card h3 {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1.25rem;
-  margin-top: var(--space-2);
-}
-.category-card .btn-small { margin-top: var(--space-2); align-self: flex-end; }
+.browse-cta { text-align: center; margin-top: var(--space-4); }
 
 /* ==========================================================================
    Dark band sections (Custom Products, FAQ)
@@ -573,37 +610,6 @@ section { padding-block: var(--space-6); }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
 @media (min-width: 768px) {
   .site-footer .container { flex-direction: row; justify-content: space-between; text-align: left; }
-}
-
-/* ==========================================================================
-   Products page — hero tabs
-   ========================================================================== */
-.product-tabs {
-  display: flex;
-  gap: var(--space-4);
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-bottom: var(--space-4);
-  font-family: var(--font-body);
-}
-.product-tabs button {
-  background: none;
-  border: none;
-  font-size: 1.1rem;
-  font-style: italic;
-  color: var(--navy);
-  padding-bottom: 0.4rem;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-.product-tabs button:hover {
-  color: var(--indigo);
-  border-color: rgba(37, 26, 178, 0.35);
-  transform: translateY(-1px);
-}
-.product-tabs button.is-active {
-  font-weight: 700;
-  border-color: var(--indigo);
 }
 
 /* ==========================================================================

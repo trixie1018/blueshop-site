@@ -9,7 +9,7 @@
     "hero-left-x": -35, "hero-left-y": 0, "hero-left-scale": 1,
     "hero-right-x": 35, "hero-right-y": 0, "hero-right-scale": 1.4,
   };
-  const PROCESS_SIZE_DEFAULT = 1;
+  const PROCESS_SIZE_DEFAULT = 0.84;
 
   function loadState() {
     try {
