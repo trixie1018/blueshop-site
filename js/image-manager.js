@@ -10,7 +10,7 @@
     "hero-right-x": 35, "hero-right-y": 0, "hero-right-scale": 1.4,
   };
   const PROCESS_SIZE_DEFAULT = 0.84;
-  const BROWSE_HEIGHT_DEFAULT = 1;
+  const BROWSE_HEIGHT_DEFAULT = 1.8;
 
   function loadState() {
     try {

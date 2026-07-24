@@ -70,7 +70,7 @@
   --process-size-scale: 0.84;
 
   /* Browse shirt card image height (width stays governed by the grid) */
-  --browse-card-height-scale: 1;
+  --browse-card-height-scale: 1.8;
 }
 
 /* ==========================================================================
@@ -240,7 +240,9 @@ section { padding-block: var(--space-6); }
 .hero h1 {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.125rem);
+  /* Tuned (not just aesthetic) so the headline wraps to exactly 2 lines
+     from mobile through desktop, verified via Range-based line counts. */
+  font-size: clamp(1.3125rem, 0.63rem + 2.9vw, 2.5rem);
   line-height: 1.25;
 }
 .hero p {
@@ -332,16 +334,34 @@ section { padding-block: var(--space-6); }
 .icon-banner-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-3);
-  padding: var(--space-4);
+  gap: var(--space-4) var(--space-3);
+  padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--white);
   box-shadow: 0 10px 30px rgba(11,8,54,0.06);
 }
-@media (min-width: 640px) { .icon-banner-row { grid-template-columns: repeat(3, 1fr); } }
-.icon-banner-item { display: flex; align-items: center; gap: 0.6rem; }
-.icon-banner-item svg { width: 26px; height: 26px; flex-shrink: 0; color: var(--indigo); }
-.icon-banner-item span { font-size: 0.85rem; font-weight: 600; line-height: 1.25; }
+@media (min-width: 640px) {
+  .icon-banner-row { grid-template-columns: repeat(3, 1fr); gap: var(--space-5) var(--space-4); }
+}
+.icon-banner-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+.icon-banner-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(37, 26, 178, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-banner-icon svg { width: 26px; height: 26px; color: var(--indigo); }
+.icon-banner-title { font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.icon-banner-caption { font-size: 0.85rem; color: var(--divider-gray); line-height: 1.3; }
 
 /* ==========================================================================
    Browse shirt cards
@@ -588,7 +608,7 @@ section { padding-block: var(--space-6); }
   opacity: 0.8;
   line-height: var(--footer-contact-line-height);
 }
-.footer-contact-item .address { text-wrap: balance; }
+.footer-contact-item .address { display: block; text-wrap: balance; max-width: 240px; margin-inline: auto; }
 @media (min-width: 640px) {
   .footer-contact-item .address {
     display: -webkit-box;
