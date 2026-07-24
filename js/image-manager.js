@@ -10,6 +10,7 @@
     "hero-right-x": 35, "hero-right-y": 0, "hero-right-scale": 1.4,
   };
   const PROCESS_SIZE_DEFAULT = 0.84;
+  const BROWSE_HEIGHT_DEFAULT = 1;
 
   function loadState() {
     try {
@@ -41,6 +42,14 @@
     document.documentElement.style.setProperty("--process-size-scale", processSize());
   }
   applyProcessSize();
+
+  function browseHeight() {
+    return state.browseHeight != null ? state.browseHeight : BROWSE_HEIGHT_DEFAULT;
+  }
+  function applyBrowseHeight() {
+    document.documentElement.style.setProperty("--browse-card-height-scale", browseHeight());
+  }
+  applyBrowseHeight();
 
   // ---- UI ----
   const style = document.createElement("style");
@@ -83,7 +92,7 @@
   panel.innerHTML = `
     <div id="img-mgr-scroll">
       <h2>Image sizing</h2>
-      <p class="im-note">Hero image position/scale, and one shared size for all 5 process images. Hit "Copy settings" when you're happy and paste it back into chat.</p>
+      <p class="im-note">Hero image position/scale, one shared size for all 5 process images, and browse card height. Hit "Copy settings" when you're happy and paste it back into chat.</p>
     </div>
     <div id="img-mgr-footer">
       <button id="im-copy">Copy settings</button>
@@ -161,6 +170,21 @@
     (v) => { state.processSize = v; applyProcessSize(); saveState(state); },
     0.5, 1.6, 0.02, "x");
 
+  // ---- Browse shirt cards: height only (width stays governed by the grid) ----
+  const browseTitle = document.createElement("div");
+  browseTitle.className = "im-group-title";
+  browseTitle.textContent = "Browse cards — height";
+  scroll.appendChild(browseTitle);
+
+  const browseCard = document.createElement("div");
+  browseCard.className = "im-card";
+  scroll.appendChild(browseCard);
+
+  buildSlider(browseCard, "Height",
+    () => browseHeight(),
+    (v) => { state.browseHeight = v; applyBrowseHeight(); saveState(state); },
+    0.5, 1.8, 0.02, "x");
+
   toggle.addEventListener("click", () => panel.classList.toggle("is-open"));
 
   panel.querySelector("#im-copy").addEventListener("click", () => {
@@ -175,6 +199,9 @@
       "",
       "Process images size (all 5)",
       `  size: ${processSize().toFixed(2)}x`,
+      "",
+      "Browse cards height",
+      `  height: ${browseHeight().toFixed(2)}x`,
       "",
     ];
     const text = lines.join("\n");
