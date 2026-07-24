@@ -326,17 +326,21 @@ section { padding-block: var(--space-6); }
 /* ==========================================================================
    Icon banner (5 highlights, 1 row)
    ========================================================================== */
+/* Flexbox (not grid) so a partial last row — e.g. 5 items at 2-per-row on
+   mobile — centers itself instead of leaving a phantom empty slot. */
 .icon-banner-row {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-4) var(--space-3);
   padding: var(--space-5) var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--white);
   box-shadow: 0 10px 30px rgba(11,8,54,0.06);
 }
+.icon-banner-row .icon-banner-item { flex: 0 1 calc(50% - var(--space-3) / 2); }
 @media (min-width: 640px) {
-  .icon-banner-row.cols-5 { grid-template-columns: repeat(5, 1fr); gap: var(--space-4) var(--space-3); }
+  .icon-banner-row.cols-5 .icon-banner-item { flex-basis: calc(20% - var(--space-3) * 4 / 5); }
 }
 .icon-banner-item {
   display: flex;
@@ -543,7 +547,7 @@ section { padding-block: var(--space-6); }
   text-decoration: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
-a.footer-contact-item:hover { transform: translateY(-2px); opacity: 0.85; }
+.footer-contact-item:hover { transform: translateY(-2px); opacity: 0.85; }
 .footer-contact-item img {
   height: 48px;
   width: 48px;
