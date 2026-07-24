@@ -635,41 +635,6 @@ section { padding-block: var(--space-6); }
   .footer-contact-item img { height: 48px; width: 48px; }
 }
 
-/* ==========================================================================
-   CTA band 2 — all remaining icons, uniform squares
-   ========================================================================== */
-.cta-band-2 { padding-block: var(--space-5); text-align: center; }
-.cta-band-2-label {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--divider-gray);
-  margin-bottom: var(--space-3);
-}
-.cta-band-2-icons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-}
-.cta-icon-tile {
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
-  background: var(--white);
-  box-shadow: 0 6px 18px rgba(11,8,54,0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.cta-icon-tile:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 22px rgba(11,8,54,0.14); }
-.cta-icon-tile img { width: 100%; height: 100%; object-fit: contain; }
-
 .site-footer {
   border-top: 1px solid rgba(11,8,54,0.1);
   padding-block: var(--space-3);
